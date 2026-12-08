@@ -97,7 +97,8 @@ def footer():
 <div><h2 class="over">Serviços</h2><ul class="links">{svc}</ul></div>
 <div><h2 class="over">Endereço</h2><address>{NAP["rua"]}<br>{NAP["bairro"]} (Pampulha)<br>{NAP["cidade"]} – {NAP["uf"]}, {NAP["cep"]}</address><p><a href="{NAP["maps"]}" target="_blank" rel="noopener">Ver no Google Maps →</a></p></div>
 <div><h2 class="over">Contato</h2><p>WhatsApp: <a href="{WA}" target="_blank" rel="noopener">{NAP["whats"]}</a><br>E-mail: <a href="mailto:{NAP["email"]}">{NAP["email"]}</a></p><p class="muted">{hrs}</p></div>
-</div><div class="wrap legal"><span>CLÍNICA BAMBOLÊ</span><span>Responsável técnica: Angélica Lopes · Neuropsicóloga · CRP 04/37600</span></div><div class="arco"></div></footer>
+</div><div class="wrap legal"><span>CLÍNICA BAMBOLÊ</span><span>Responsável técnica: Angélica Lopes · Neuropsicóloga · CRP 04/37600</span><span><a href="/privacidade/">Política de privacidade</a> · <button type="button" class="linkbtn" data-cookies-abrir>Preferências de cookies</button></span></div><div class="arco"></div></footer>
+<div class="cookies" id="cookies" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden><p>Usamos cookies para medir as visitas e melhorar nossos anúncios. Você pode aceitar ou recusar. Veja a <a href="/privacidade/">Política de privacidade</a>.</p><div><button type="button" class="btn btn-navy" data-cookies="sim">Aceitar</button><button type="button" class="btn btn-ghost" data-cookies="nao">Recusar</button></div></div>
 <a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Agende pelo WhatsApp">{wa_icon()}</a>
 <div class="stickybar" role="region" aria-label="Agendamento rápido"><a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{wa_icon()}WhatsApp</a><a class="btn btn-line" href="#agendar">Quero agendar</a></div>'''
 
@@ -118,10 +119,10 @@ def page(path, title, desc, body, graph, og_img="/assets/sala-atendimento.jpg", 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{TRACK["ga4"]}');gtag('config','{TRACK["ads"]}');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}var _ok=null;try{{_ok=localStorage.getItem('bb_cookies');}}catch(e){{}}gtag('consent','default',{{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500}});if(_ok==='sim')gtag('consent','update',{{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'}});gtag('js',new Date());gtag('config','{TRACK["ga4"]}');gtag('config','{TRACK["ads"]}');</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id={TRACK["ga4"]}"></script>
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{TRACK["gtm"]}');</script>
-<script>!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','{TRACK["meta"]}');fbq('track','PageView');</script>
+<script>!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');if(_ok!=='sim')fbq('consent','revoke');fbq('init','{TRACK["meta"]}');fbq('track','PageView');</script>
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 {robots}
@@ -176,7 +177,7 @@ def form_html(title="Vamos conversar?", lead="", svc=""):
     """Bloco de agendamento: só WhatsApp e telefone (sem formulário)."""
     if "chame" in title.lower() or "dúvida" in title.lower():
         title = "Vamos conversar?"
-    lead = "Chame a equipe da Bambolê no WhatsApp. Conte o que está acontecendo e a idade do paciente, e a gente te orienta sobre o melhor caminho."
+    lead = "Chame a equipe da Bambolê no WhatsApp. Diga quem será atendido e qual serviço procura, e a gente te orienta sobre o melhor caminho. Os detalhes de saúde ficam para a conversa com a equipe."
     return f'''<div class="panel wa-panel" id="agendar" data-reveal><span class="over">Agendamento</span><h2>{title}</h2><p class="muted">{lead}</p>
 <a class="btn btn-wa btn-big" href="{wa(svc) if svc else WA}" target="_blank" rel="noopener">{wa_icon()}Chamar no WhatsApp</a>
 <ul class="wa-info"><li><b>WhatsApp</b> {NAP["whats"]}</li><li><b>Telefone</b> <a href="tel:+553134272436">{NAP["tel3"]}</a></li><li><b>Atendimento</b> seg. a sex., 8h às 20h · sáb., 8h às 16h</li></ul>

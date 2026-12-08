@@ -68,3 +68,22 @@ document.querySelectorAll('input[name="pagina"]').forEach(function(i){ i.value =
     if (h.indexOf('wa.me') > -1) conv('whatsapp'); else if (h.indexOf('tel:') === 0) conv('telefone');
   });
 })();
+/* Consentimento de cookies (LGPD): medição e anúncios só depois de "Aceitar" */
+(function () {
+  var box = document.getElementById('cookies'); if (!box) return;
+  var v = null; try { v = localStorage.getItem('bb_cookies'); } catch (e) {}
+  if (v !== 'sim' && v !== 'nao') box.hidden = false;
+  function escolher(sim) {
+    try { localStorage.setItem('bb_cookies', sim ? 'sim' : 'nao'); } catch (e) {}
+    var st = sim ? 'granted' : 'denied';
+    try { gtag('consent', 'update', { ad_storage: st, analytics_storage: st, ad_user_data: st, ad_personalization: st }); } catch (e) {}
+    try { if (window.fbq) fbq('consent', sim ? 'grant' : 'revoke'); if (sim && window.fbq) fbq('track', 'PageView'); } catch (e) {}
+    box.hidden = true;
+  }
+  box.querySelectorAll('[data-cookies]').forEach(function (b) {
+    b.addEventListener('click', function () { escolher(b.getAttribute('data-cookies') === 'sim'); });
+  });
+  document.querySelectorAll('[data-cookies-abrir]').forEach(function (b) {
+    b.addEventListener('click', function () { box.hidden = false; });
+  });
+})();
