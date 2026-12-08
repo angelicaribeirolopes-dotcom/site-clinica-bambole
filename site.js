@@ -70,9 +70,9 @@ document.querySelectorAll('input[name="pagina"]').forEach(function(i){ i.value =
 })();
 /* Consentimento de cookies (LGPD): medição e anúncios só depois de "Aceitar" */
 (function () {
-  var box = document.getElementById('cookies'); if (!box) return;
+  var box = document.getElementById('aviso-cookies'); if (!box) return;
   var v = null; try { v = localStorage.getItem('bb_cookies'); } catch (e) {}
-  if (v !== 'sim' && v !== 'nao') box.hidden = false;
+  if (v !== 'sim' && v !== 'nao' && location.pathname !== '/privacidade/') box.hidden = false;
   function escolher(sim) {
     try { localStorage.setItem('bb_cookies', sim ? 'sim' : 'nao'); } catch (e) {}
     var st = sim ? 'granted' : 'denied';
@@ -80,8 +80,14 @@ document.querySelectorAll('input[name="pagina"]').forEach(function(i){ i.value =
     try { if (window.fbq) fbq('consent', sim ? 'grant' : 'revoke'); if (sim && window.fbq) fbq('track', 'PageView'); } catch (e) {}
     box.hidden = true;
   }
-  box.querySelectorAll('[data-cookies]').forEach(function (b) {
-    b.addEventListener('click', function () { escolher(b.getAttribute('data-cookies') === 'sim'); });
+  function estado(x) {
+    document.querySelectorAll('[data-cookies-estado]').forEach(function (e) {
+      e.textContent = x === 'sim' ? 'cookies aceitos' : x === 'nao' ? 'cookies recusados' : 'ainda não definida';
+    });
+  }
+  estado(v);
+  document.querySelectorAll('[data-cookies]').forEach(function (b) {
+    b.addEventListener('click', function () { var sim = b.getAttribute('data-cookies') === 'sim'; escolher(sim); estado(sim ? 'sim' : 'nao'); });
   });
   document.querySelectorAll('[data-cookies-abrir]').forEach(function (b) {
     b.addEventListener('click', function () { box.hidden = false; });

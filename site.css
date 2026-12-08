@@ -392,3 +392,4 @@ main table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolli
 .cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin:0 auto;background:#fff;color:var(--texto,#1b2a3a);border-radius:var(--r-md,14px);box-shadow:0 10px 40px rgba(0,30,60,.22);padding:18px 20px;display:flex;flex-direction:column;gap:12px;font-size:.94rem}
 .cookies[hidden]{display:none}
 .cookies p{margin:0}.cookies div{display:flex;gap:10px;flex-wrap:wrap}.cookies .btn{padding:10px 20px;font-size:.92rem}
+.cookie-escolha{background:var(--off);border-radius:var(--r-md,14px);padding:16px 18px;margin:14px 0}.cookie-escolha p{margin:0 0 10px}.cookie-escolha div{display:flex;gap:10px;flex-wrap:wrap}

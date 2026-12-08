@@ -55,7 +55,8 @@ _priv = f'''
 <li><b>Necessários:</b> guardam a sua escolha sobre cookies. Não identificam você.</li>
 <li><b>Medição e anúncios (opcionais):</b> Google Analytics, Google Ads, Google Tag Manager e pixel da Meta. Só funcionam se você clicar em "Aceitar".</li>
 </ul>
-<p>Você pode mudar sua escolha quando quiser: <button type="button" class="linkbtn" data-cookies-abrir>abrir preferências de cookies</button>. Também é possível apagar os cookies nas configurações do navegador.</p>
+<div class="cookie-escolha"><p><b>Sua escolha:</b> <span data-cookies-estado>ainda não definida</span></p><div><button type="button" class="btn btn-navy" data-cookies="sim">Aceitar cookies</button><button type="button" class="btn btn-ghost" data-cookies="nao">Recusar cookies</button></div></div>
+<p>Você pode mudar sua escolha aqui quando quiser. Também é possível apagar os cookies nas configurações do navegador.</p>
 
 <h2>Mudanças nesta política</h2>
 <p>Podemos atualizar esta política quando mudarmos a forma de atendimento ou de uso de dados. A data no topo indica a última atualização.</p>
