@@ -72,13 +72,13 @@ document.querySelectorAll('input[name="pagina"]').forEach(function(i){ i.value =
 (function () {
   var box = document.getElementById('aviso-cookies'); if (!box) return;
   var v = null; try { v = localStorage.getItem('bb_cookies'); } catch (e) {}
-  if (v !== 'sim' && v !== 'nao' && location.pathname !== '/privacidade/') box.hidden = false;
+  if (v !== 'sim' && v !== 'nao' && location.pathname !== '/privacidade/') { box.hidden = false; document.body.classList.add('tem-cookies'); }
   function escolher(sim) {
     try { localStorage.setItem('bb_cookies', sim ? 'sim' : 'nao'); } catch (e) {}
     var st = sim ? 'granted' : 'denied';
     try { gtag('consent', 'update', { ad_storage: st, analytics_storage: st, ad_user_data: st, ad_personalization: st }); } catch (e) {}
     try { if (window.fbq) fbq('consent', sim ? 'grant' : 'revoke'); if (sim && window.fbq) fbq('track', 'PageView'); } catch (e) {}
-    box.hidden = true;
+    box.hidden = true; document.body.classList.remove('tem-cookies');
   }
   function estado(x) {
     document.querySelectorAll('[data-cookies-estado]').forEach(function (e) {
@@ -90,6 +90,6 @@ document.querySelectorAll('input[name="pagina"]').forEach(function(i){ i.value =
     b.addEventListener('click', function () { var sim = b.getAttribute('data-cookies') === 'sim'; escolher(sim); estado(sim ? 'sim' : 'nao'); });
   });
   document.querySelectorAll('[data-cookies-abrir]').forEach(function (b) {
-    b.addEventListener('click', function () { box.hidden = false; });
+    b.addEventListener('click', function () { box.hidden = false; document.body.classList.add('tem-cookies'); });
   });
 })();
