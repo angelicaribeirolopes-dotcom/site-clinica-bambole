@@ -33,7 +33,7 @@ _priv = f'''
 </ul>
 
 <h2>Por quanto tempo guardamos</h2>
-<p>O prontuário e os documentos do atendimento são guardados pelos prazos exigidos pela lei e pelas normas dos conselhos profissionais. As conversas de contato que não viram atendimento são guardadas apenas pelo tempo necessário para responder e organizar a agenda. Os dados de navegação seguem os prazos das ferramentas de medição.</p>
+<p>O prontuário e os documentos do atendimento são guardados pelos prazos exigidos pela lei e pelas normas dos conselhos profissionais. As conversas pelo WhatsApp são guardadas por até 1 (um) ano e depois apagadas, salvo o que precisar ser registrado no prontuário. Os dados de navegação seguem os prazos das ferramentas de medição.</p>
 
 <h2>Como protegemos</h2>
 <p>O acesso aos dados é restrito a quem precisa deles para o atendimento, e usamos serviços com controle de acesso por senha. Nenhum sistema é totalmente imune a falhas. Se ocorrer um incidente que possa trazer risco aos titulares, vamos comunicar os afetados e a Autoridade Nacional de Proteção de Dados (ANPD), como determina a lei.</p>
