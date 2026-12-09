@@ -6,7 +6,7 @@ cover: /assets/capa-aba.jpg
 cover_alt: Ilustração 3D da Angélica Lopes e um menino sentados à mesa com cartões de figuras
 service: terapia-aba
 tldr: ABA (Análise do Comportamento Aplicada) é uma ciência que ensina habilidades e reduz comportamentos que atrapalham a rotina, a partir da observação de cada pessoa. É muito usada no autismo, mas também ajuda em outras condições. O plano é individual, feito depois de uma avaliação, e a quantidade de horas por semana depende das necessidades de cada criança, sem um número único que sirva para todos.
-faq: O que é terapia ABA? | É uma abordagem da psicologia baseada na Análise do Comportamento. Ela observa o que acontece antes e depois de cada comportamento para ensinar habilidades novas e reduzir comportamentos que trazem prejuízo.
+faq: O que é terapia ABA? | É uma abordagem científica baseada na Análise do Comportamento. Ela observa o que acontece antes e depois de cada comportamento para ensinar habilidades novas e reduzir comportamentos que trazem prejuízo.
 faq: ABA é só para autismo? | Não. É muito usada no autismo, mas também pode ajudar crianças com TDAH, atrasos do desenvolvimento e outras demandas de comportamento.
 faq: Quantas horas de ABA por semana são necessárias? | Não existe um número único. A carga é definida pela equipe e pelo médico a partir da avaliação, da idade, do nível de suporte e da rotina da criança, e deve ser revista ao longo do tempo.
 faq: A família participa da terapia ABA? | Sim, e isso é parte importante do tratamento. Pais e cuidadores recebem orientação para aplicar as estratégias em casa, para que o aprendizado aconteça também fora da clínica.
@@ -15,7 +15,7 @@ A terapia ABA aparece em muitas conversas sobre autismo, e junto com ela vêm d�
 
 ## O que é ABA
 
-ABA é a sigla em inglês para Análise do Comportamento Aplicada. É uma abordagem da psicologia que estuda como o ambiente influencia o comportamento e usa esse conhecimento para:
+ABA é a sigla em inglês para Análise do Comportamento Aplicada. É uma abordagem científica que estuda como o ambiente influencia o comportamento e usa esse conhecimento para:
 
 - ensinar habilidades novas, como se comunicar, brincar, esperar a vez e cuidar de si;
 - reduzir comportamentos que atrapalham a rotina ou colocam a criança em risco;
